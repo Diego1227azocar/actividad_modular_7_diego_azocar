@@ -1,0 +1,17 @@
+<h2>Pacientes mayores de 18 años</h2>
+<table>
+    <tr>
+        <th>Nombre</th>
+        <th>Edad</th>
+    </tr>
+    {% for paciente in pacientes %}
+    <tr>
+        <td>{{ paciente.nombre }}</td>
+        <td>{{ paciente.edad }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="2">No hay pacientes mayores de 18</td>
+    </tr>
+    {% endfor %}
+</table>

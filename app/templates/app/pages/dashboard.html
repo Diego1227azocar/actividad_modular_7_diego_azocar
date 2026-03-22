@@ -1,0 +1,142 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+
+<!-- HEADER -->
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h5>Bienvenido, {{ request.user.username }}</h5>
+        <h1 class="mb-0">Panel General</h1>
+    </div>
+
+```
+<a href="{% url 'logout' %}" class="btn btn-danger">
+    Cerrar sesión
+</a>
+```
+
+</div>
+
+<hr>
+
+<!-- PACIENTES -->
+
+<h3>Pacientes</h3>
+<table class="table table-bordered table-striped">
+<tr>
+    <th>Nombre</th>
+    <th>Apellido</th>
+    <th>Edad</th>
+    <th>Nacimiento</th>
+    <th>Acciones</th>
+</tr>
+
+{% for p in pacientes %}
+
+<tr>
+    <td>{{ p.nombre }}</td>
+    <td>{{ p.apellido }}</td>
+    <td>{{ p.edad }}</td>
+    <td>{{ p.fecha_nacimiento }}</td>
+
+    <td>
+        <a href="{% url 'editar_paciente' p.id %}" class="btn btn-sm btn-warning">Editar</a>
+        <a href="{% url 'eliminar_paciente' p.id %}" class="btn btn-sm btn-danger" onclick="return confirm('¿Seguro que quieres eliminar este paciente?')">Eliminar</a>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="4">No hay pacientes registrados</td>
+</tr>
+{% endfor %}
+</table>
+
+<!-- DOCTORES -->
+
+<h3>Doctores</h3>
+<table class="table table-bordered table-striped">
+<tr>
+    <th>Nombre</th>
+    <th>Apellido</th>
+    <th>Edad</th>
+    <th>Especialidad</th>
+    <th>Acciones</th>
+</tr>
+
+{% for d in doctores %}
+
+<tr>
+    <td>{{ d.nombre }}</td>
+    <td>{{ d.apellido }}</td>
+    <td>{{ d.edad }}</td>
+    <td>{{ d.fecha_nacimiento }}</td>
+    <td>{{ d.especialidad }}</td>
+    <td>
+        <a href="{% url 'editar_doctor' d.id %}" class="btn btn-sm btn-warning">Editar</a>
+        <a href="{% url 'eliminar_doctor' d.id %}" class="btn btn-sm btn-danger" onclick="return confirm('¿Seguro que quieres eliminar este doctor?')">Eliminar</a>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="5">No hay doctores registrados</td>
+</tr>
+{% endfor %}
+</table>
+
+<!-- HORAS MÉDICAS -->
+
+<h3>Horas Médicas</h3>
+<table class="table table-bordered table-striped">
+<tr>
+    <th>Paciente</th>
+    <th>Doctor</th>
+    <th>Fecha</th>
+    <th>Hora</th>
+    <th>Motivo</th>
+    <th>Acciones</th>
+</tr>
+
+{% for h in horas %}
+
+<tr>
+    <td>{{ h.paciente }}</td>
+    <td>{{ h.doctor }}</td>
+    <td>{{ h.fecha }}</td>
+    <td>{{ h.hora }}</td>
+    <td>{{ h.motivo }}</td>
+    <td>
+        <a href="{% url 'editar_hora' h.id %}" class="btn btn-sm btn-warning">Editar</a>
+        <a href="{% url 'eliminar_hora' h.id %}" class="btn btn-sm btn-danger" onclick="return confirm('¿Seguro que quieres eliminar esta hora?')">Eliminar</a>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="5">No hay horas registradas</td>
+</tr>
+{% endfor %}
+</table>
+
+<!-- ACCIONES -->
+
+<h3 class="mt-4">Acciones</h3>
+
+<div class="d-flex flex-wrap gap-2">
+
+```
+<!-- PACIENTES -->
+<a href="{% url 'pacientes' %}" class="btn btn-secondary">Listar Pacientes</a>
+<a href="{% url 'crear_paciente' %}" class="btn btn-success">Crear Paciente</a>
+
+<!-- DOCTORES -->
+<a href="{% url 'doctores' %}" class="btn btn-primary">Listar Doctores</a>
+<a href="{% url 'crear_doctor' %}" class="btn btn-info">Crear Doctor</a>
+
+<!-- HORAS -->
+<a href="{% url 'horas' %}" class="btn btn-warning">Listar Horas</a>
+<a href="{% url 'crear_hora' %}" class="btn btn-success">Crear Hora</a>
+```
+
+</div>
+
+{% endblock %}

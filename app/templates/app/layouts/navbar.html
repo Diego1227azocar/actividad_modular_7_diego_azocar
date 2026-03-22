@@ -1,0 +1,64 @@
+{% load django_bootstrap5 %}
+{% bootstrap_css %}
+<nav
+  class="navbar navbar-expand-lg bg-body-tertiary rounded"
+  aria-label="Eleventh navbar example"
+>
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{% url "djangotutorial:index" %}">Navbar</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarsExample09"
+      aria-controls="navbarsExample09"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarsExample09">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link
+          {% if request.resolver_match.view_name == "djangotutorial:index" %} 
+           active" aria-current="page"{%else%}"{% endif %}
+          href="{% url "djangotutorial:index" %}">index</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link
+          {% if request.resolver_match.view_name == "djangotutorial:list" %} 
+           active" aria-current="page"{%else%}"{% endif %}
+          href="{% url "djangotutorial:list" %}">list</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link
+          {% if request.resolver_match.view_name == "djangotutorial:read" %} 
+           active" aria-current="page"{%else%}"{% endif %}
+          href="{% url "djangotutorial:read" %}">read</a>
+        </li>
+
+                
+        <li class="nav-item">
+          <a class="nav-link
+          {% if request.resolver_match.view_name == "djangotutorial:create" %} 
+           active" aria-current="page"{%else%}"{% endif %}
+          href="{% url "djangotutorial:create" %}">create</a>
+        </li>
+
+      </ul>
+      <form role="search">
+        <input
+          class="form-control"
+          type="search"
+          placeholder="Search"
+          aria-label="Search"
+        />
+      </form>
+    </div>
+  </div>
+</nav>
+
+{% bootstrap_javascript %}

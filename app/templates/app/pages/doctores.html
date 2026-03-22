@@ -1,0 +1,25 @@
+{% extends 'app/base.html' %}
+{% block content %}
+<h2>Doctores</h2>
+
+<a href="/doctores/crear/" class="btn btn-primary">Nuevo</a>
+
+<table class="table">
+<tr>
+    <th>Nombre</th>
+    <th>Especialidad</th>
+    <th>Acciones</th>
+</tr>
+
+{% for d in doctores %}
+<tr>
+    <td>{{ d.nombre }} {{ d.apellido }}</td>
+    <td>{{ d.especialidad }}</td>
+    <td>
+        <a href="/doctores/editar/{{ d.id }}" class="btn btn-warning">Editar</a>
+        <a href="/doctores/eliminar/{{ d.id }}" class="btn btn-danger">Eliminar</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

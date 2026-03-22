@@ -1,0 +1,30 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+<h2>Horas Médicas</h2>
+
+<a href="/horas/crear/" class="btn btn-primary">Nueva</a>
+
+<table class="table">
+<tr>
+    <th>Paciente</th>
+    <th>Doctor</th>
+    <th>Fecha</th>
+    <th>Hora</th>
+    <th>Acciones</th>
+</tr>
+
+{% for h in horas %}
+<tr>
+    <td>{{ h.paciente }}</td>
+    <td>{{ h.doctor }}</td>
+    <td>{{ h.fecha }}</td>
+    <td>{{ h.hora }}</td>
+    <td>
+        <a href="/horas/editar/{{ h.id }}" class="btn btn-warning">Editar</a>
+        <a href="/horas/eliminar/{{ h.id }}" class="btn btn-danger">Eliminar</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

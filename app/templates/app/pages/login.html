@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="d-flex justify-content-center align-items-center vh-100 bg-light">
+
+<div class="card p-4 shadow" style="width: 400px;">
+    <h2 class="mb-3">Login</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        {% if form.errors %}
+            <div class="alert alert-danger">
+                Usuario o contraseña incorrectos
+            </div>
+        {% endif %}
+
+        <button class="btn btn-primary w-100">Ingresar</button>
+        <a href="/registro/" class="btn btn-secondary w-100 mt-2">Registrarse</a>
+    </form>
+</div>
+
+</body>
+</html>

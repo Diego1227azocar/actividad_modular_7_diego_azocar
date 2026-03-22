@@ -1,0 +1,27 @@
+{% extends "./../base.html" %}
+
+{% load django_bootstrap5 %}
+{% bootstrap_css %}
+
+
+
+{% block title %}create{% endblock title %}
+
+{% block header %} 
+{% include "./../layouts/navbar.html" %}
+<h1 class="my-5 text-center">create</h1>
+{% endblock header %}
+
+
+{% block main %}
+{% include "./../components/form.html" %}
+{% endblock main %}
+
+
+{% block footer %} 
+{% include "./../layouts/footer.html" %} 
+{% endblock footer %}
+
+
+{% bootstrap_javascript %}
+

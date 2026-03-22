@@ -1,0 +1,65 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Registrar Doctor</h2>
+
+    <!-- Mensaje general si hay errores -->
+    {% if form.errors %}
+        <div class="alert alert-danger">
+            Por favor corrige los errores antes de continuar.
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="id_nombre" class="form-label">Nombre</label>
+            {{ form.nombre }}
+            {% if form.nombre.errors %}
+                <div class="text-danger">{{ form.nombre.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_apellido" class="form-label">Apellido</label>
+            {{ form.apellido }}
+            {% if form.apellido.errors %}
+                <div class="text-danger">{{ form.apellido.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_edad" class="form-label">Edad</label>
+            {{ form.edad }}
+            {% if form.edad.errors %}
+                <div class="alert alert-danger mt-2">
+                    {% for error in form.edad.errors %}
+                        {{ error }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_fecha_nacimiento" class="form-label">Fecha de nacimiento</label>
+            {{ form.fecha_nacimiento }}
+            {% if form.fecha_nacimiento.errors %}
+                <div class="text-danger">{{ form.fecha_nacimiento.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <label for="id_especialidad" class="form-label">Especialidad</label>
+            {{ form.especialidad }}
+            {% if form.especialidad.errors %}
+                <div class="text-danger">{{ form.especialidad.errors }}</div>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a href="{% url 'doctores' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}
